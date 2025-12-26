@@ -1,16 +1,21 @@
-import './globals.css'
+
+import "./globals.css";
+import { Inter } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: 'Next.js MongoDB Template',
-  description: 'A simple template with App Router, MongoDB, and shadcn/ui',
-}
+  title: "MVP Ticket System",
+  description: "Simple ticket submission system",
+};
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body className={cn(inter.className, "min-h-screen bg-background antialiased")}>
         {children}
       </body>
     </html>
-  )
+  );
 }

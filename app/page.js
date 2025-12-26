@@ -1,45 +1,35 @@
-'use client'
 
-import { useEffect } from "react";
+import TicketForm from '@/components/TicketForm';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await fetch('/api/');
-      const data = await response.json();
-      console.log(data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+export default function Home() {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" alt="Emergent" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+    <main className="min-h-screen relative flex items-center justify-center p-4">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('https://images.unsplash.com/photo-1672928226429-0a77ce2084be?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwzfHxzb2Z0JTIwYmx1ZSUyMGdyYWRpZW50fGVufDB8fHx8MTc2NjczNDEyMHww&ixlib=rb-4.1.0&q=85')`,
+        }}
+      >
+        <div className="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
+      </div>
 
-function App() {
-  return (
-    <div className="App">
-      <Home />
-    </div>
+      <div className="relative z-10 w-full max-w-md">
+        <div className="mb-8 text-center space-y-2">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
+            Support Center
+          </h1>
+          <p className="text-slate-600 font-medium">
+            We're here to help. Submit your request below.
+          </p>
+        </div>
+        
+        <TicketForm />
+        
+        <div className="mt-8 text-center text-sm text-slate-500">
+          <p>Powered by Next.js, Supabase & Discord</p>
+        </div>
+      </div>
+    </main>
   );
 }
-
-export default App;
