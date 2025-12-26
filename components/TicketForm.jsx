@@ -9,6 +9,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -25,7 +32,7 @@ const initialState = {
   errors: {}
 };
 
-export default function TicketForm() {
+export default function TicketForm({ user }) {
   const [state, formAction] = useFormState(submitTicket, initialState);
 
   if (state.success) {
@@ -56,17 +63,38 @@ export default function TicketForm() {
       <CardHeader>
         <CardTitle>Submit a Ticket</CardTitle>
         <CardDescription>
-          Tell us about your issue and we'll help you out.
+          Select a category so we can notify the right team.
         </CardDescription>
       </CardHeader>
       <form action={formAction}>
         <CardContent className="space-y-4">
+          
+          <div className="space-y-2">
+            <Label htmlFor="product">Product / Category</Label>
+            <Select name="product" required>
+              <SelectTrigger>
+                <SelectValue placeholder="Select what this is about..." />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="frontend">Frontend Issue</SelectItem>
+                <SelectItem value="backend">Backend API</SelectItem>
+                <SelectItem value="billing">Billing & Account</SelectItem>
+                <SelectItem value="feature">Feature Request</SelectItem>
+              </SelectContent>
+            </Select>
+            {state.errors?.product && (
+              <p className="text-sm text-red-500 flex items-center gap-1">
+                <AlertCircle className="w-3 h-3" /> {state.errors.product}
+              </p>
+            )}
+          </div>
+
           <div className="space-y-2">
             <Label htmlFor="title">Issue Title</Label>
             <Input 
               id="title" 
               name="title" 
-              placeholder="Brief summary of the problem" 
+              placeholder="Brief summary..." 
               required 
             />
             {state.errors?.title && (
@@ -77,12 +105,16 @@ export default function TicketForm() {
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="contact">Contact Info (Optional)</Label>
+            <Label htmlFor="contact">Contact Info</Label>
             <Input 
               id="contact" 
               name="contact" 
+              defaultValue={user ? `${user.email} (Verified)` : ''}
+              readOnly={!!user}
               placeholder="Email or Discord username" 
+              className={user ? "bg-slate-100 text-slate-500" : ""}
             />
+            {user && <p className="text-xs text-slate-500">Auto-filled from Discord Login</p>}
             {state.errors?.contact && (
               <p className="text-sm text-red-500">{state.errors.contact}</p>
             )}
@@ -93,7 +125,7 @@ export default function TicketForm() {
             <Textarea 
               id="description" 
               name="description" 
-              placeholder="Please provide details about what happened..." 
+              placeholder="Please provide details..." 
               className="min-h-[120px]"
               required
             />
